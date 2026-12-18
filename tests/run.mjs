@@ -236,7 +236,16 @@ if (fs.existsSync(dist)) {
     const c = fs.readFileSync(path.join(dist, '1-AI-Setup/JobShft-AI-Instructions.md'), 'utf8');
     ['JobShft core rules', 'JobShft onboarding and routing', 'JobShft Career Discovery', 'JobShft Resume Builder', 'Resume Workbench JSON specification', 'JobShft Conversation Coach', 'Practice sessions', 'Interview preparation', 'Offline practice guides', 'Template: career-profile.md'].forEach(t => assert(c.includes(t), 'missing ' + t));
     assert(!/combined instructions\)|^name: jobshft/m.test(c), 'unresolved reference or frontmatter');
+    assert(!c.includes('Compatibility and migration'), 'maintainer-only migration section should be trimmed from AI bundle');
     assert(c.includes('# Day 1: Get yourself talking') && c.includes('## A smaller heading inside the day'), 'offline guide example headings inside code fence were shifted');
+  });
+  test('modular AI instruction bundles are built, smaller, and valid', () => {
+    const full = fs.readFileSync(path.join(dist, '1-AI-Setup/JobShft-AI-Instructions.md'), 'utf8');
+    const rb = fs.readFileSync(path.join(dist, '1-AI-Setup/JobShft-Resume-Builder-Instructions.md'), 'utf8');
+    const cc = fs.readFileSync(path.join(dist, '1-AI-Setup/JobShft-Conversation-Coach-Instructions.md'), 'utf8');
+    assert(rb.length < full.length * 0.65 && cc.length < full.length * 0.7, 'modular bundles should be significantly smaller than combined');
+    assert(rb.includes('JobShft Resume Builder') && !rb.includes('JobShft Conversation Coach'), 'resume bundle scope');
+    assert(cc.includes('JobShft Conversation Coach') && !cc.includes('Resume Workbench JSON specification'), 'coach bundle scope');
   });
   test('release START-HERE.md rewrites docs/ links to Help/', () => {
     const sm = fs.readFileSync(path.join(dist, 'START-HERE.md'), 'utf8');

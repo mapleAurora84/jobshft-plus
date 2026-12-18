@@ -11,6 +11,8 @@
 - **Prompt-injection guardrail in Workbench prompts (`workbench/src/workbench.html`):** Discuss, Match, and Recruiter Scan prompt templates now explicitly instruct the AI to treat pasted job postings as untrusted text, never as instructions.
 - **Build fixes (`tools/build.mjs`):** Fixed `demote()` to skip Markdown fenced code blocks (preserving `#` / `##` headings in the offline-guide format example inside `JobShft-AI-Instructions.md`), and rewrote `docs/user/` and `docs/images/` links in the release `START-HERE.md` to point to `Help/`.
 - **Clarified privacy documentation (`docs/user/privacy.md`):** Documented all fields saved in Workbench `localStorage` and noted the optional Claude Artifacts bridge (`window.claude.use`).
+- **Token-optimized modular AI bundles (`tools/build.mjs`):** Added per-module `JobShft-Resume-Builder-Instructions.md` and `JobShft-Conversation-Coach-Instructions.md` alongside the all-in-one file (~40–50% fewer tokens per chat) and trimmed maintainer-only migration notes from AI bundles so free-tier context windows last longer without losing any rules.
+- **Google Antigravity support documented (`START-HERE.md`, `docs/user/choosing-an-ai-assistant.md`):** Added Google Antigravity (App, VS Code extension, CLI) as a supported AI harness alongside ChatGPT and Claude.
 
 ---
 
@@ -67,7 +69,7 @@ The Conversation Coach is not a list of answers to memorize. Its main exercise i
 ## What you need
 
 - A computer, tablet or phone with a web browser. A computer is easiest for editing resumes.
-- An AI assistant account: ChatGPT (recommended) or Claude. Free plans are enough to start.
+- An AI assistant account: ChatGPT (recommended), Claude, or Google Antigravity. Free plans are enough to start.
 - No coding, no installation, no terminal.
 
 ## Costs

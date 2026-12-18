@@ -104,17 +104,39 @@ const demote = s => {
   }).join('\n');
 };
 const fence = s => '````markdown\n' + s.trim() + '\n````';
-const combined = [
+const aiSpec = S.spec.replace(/\n## Compatibility and migration[\s\S]*$/, '').trim() + '\n';
+const finalizeAi = parts => {
+  const out = parts.join('\n\n---\n\n')
+    .replace(/\(`references\/core-rules\.md`, or the "JobShft core rules" section of the combined instructions\)/g, '(the "JobShft core rules" section of these instructions)')
+    .replace(/`references\/[a-z-]+\.(?:md|html)` \(or (the [^)]*?) of the combined instructions\)/g, '$1 of these instructions')
+    .replace(/\n{3,}/g, '\n\n');
+  if (/combined instructions\)|`references\/core-rules/.test(out)) throw new Error('A skill reference was not rewritten for the combined instructions.');
+  return out;
+};
+const combined = finalizeAi([
   `# JobShft AI Instructions\n\nVersion ${VERSION}. Built ${today}. Free and open source under the MIT License.\n\nThese are the complete instructions for an AI assistant using JobShft. They are generated from the JobShft skill files, so they say the same thing as the Claude skills. If you are an AI assistant reading this: follow these instructions for the whole conversation. Start with "JobShft onboarding and routing" when the user is new or unsure what to do.\n\n## Contents\n\n1. JobShft core rules\n2. JobShft onboarding and routing\n3. JobShft Career Discovery\n4. JobShft Resume Builder\n5. Resume Workbench JSON specification\n6. JobShft Conversation Coach\n7. Practice sessions\n8. Interview preparation, employer questions and reflection\n9. Offline practice guides\n10. Career file templates`,
   demote(S.core), demote(stripFront(S.onboarding)), demote(stripFront(S.discovery)), demote(stripFront(S.resume)),
-  demote(S.spec), demote(stripFront(S.coach)), demote(S.sessions), demote(S.interview), demote(S.offline),
+  demote(aiSpec), demote(stripFront(S.coach)), demote(S.sessions), demote(S.interview), demote(S.offline),
   `## Career file templates\n\nUse these exact structures when creating or updating the user's files.\n\n### Template: career-profile.md\n\n${fence(S.tProfile)}\n\n### Template: job-library.md\n\n${fence(S.tJobs)}\n\n### Template: practice-journal.md\n\n${fence(S.tJournal)}`
-].join('\n\n---\n\n')
-  .replace(/\(`references\/core-rules\.md`, or the "JobShft core rules" section of the combined instructions\)/g, '(the "JobShft core rules" section of these instructions)')
-  .replace(/`references\/[a-z-]+\.(?:md|html)` \(or (the [^)]*?) of the combined instructions\)/g, '$1 of these instructions');
-if (/combined instructions\)|`references\/core-rules/.test(combined)) throw new Error('A skill reference was not rewritten for the combined instructions.');
+]);
 write(path.join(OUT, '1-AI-Setup/JobShft-AI-Instructions.md'), combined);
 log('Combined AI instructions: ' + Math.round(combined.length / 1024) + ' KB, about ' + Math.round(combined.length / 4 / 1000) + 'k tokens');
+
+const resumeOnly = finalizeAi([
+  `# JobShft Resume Builder Instructions\n\nVersion ${VERSION}. Built ${today}. Free and open source under the MIT License.\n\nModular instructions for Career Discovery and Resume Building (smaller token footprint than the all-in-one file).\n\n## Contents\n\n1. JobShft core rules\n2. JobShft Career Discovery\n3. JobShft Resume Builder\n4. Resume Workbench JSON specification\n5. Career file templates`,
+  demote(S.core), demote(stripFront(S.discovery)), demote(stripFront(S.resume)), demote(aiSpec),
+  `## Career file templates\n\nUse these exact structures when creating or updating the user's files.\n\n### Template: career-profile.md\n\n${fence(S.tProfile)}\n\n### Template: job-library.md\n\n${fence(S.tJobs)}`
+]);
+write(path.join(OUT, '1-AI-Setup/JobShft-Resume-Builder-Instructions.md'), resumeOnly);
+log('Resume Builder instructions: ' + Math.round(resumeOnly.length / 1024) + ' KB, about ' + Math.round(resumeOnly.length / 4 / 1000) + 'k tokens');
+
+const coachOnly = finalizeAi([
+  `# JobShft Conversation Coach Instructions\n\nVersion ${VERSION}. Built ${today}. Free and open source under the MIT License.\n\nModular instructions for Conversation Coaching, interview prep, and offline practice guides (smaller token footprint than the all-in-one file).\n\n## Contents\n\n1. JobShft core rules\n2. JobShft Conversation Coach\n3. Practice sessions\n4. Interview preparation, employer questions and reflection\n5. Offline practice guides\n6. Career file templates`,
+  demote(S.core), demote(stripFront(S.coach)), demote(S.sessions), demote(S.interview), demote(S.offline),
+  `## Career file templates\n\nUse these exact structures when creating or updating the user's files.\n\n### Template: career-profile.md\n\n${fence(S.tProfile)}\n\n### Template: job-library.md\n\n${fence(S.tJobs)}\n\n### Template: practice-journal.md\n\n${fence(S.tJournal)}`
+]);
+write(path.join(OUT, '1-AI-Setup/JobShft-Conversation-Coach-Instructions.md'), coachOnly);
+log('Conversation Coach instructions: ' + Math.round(coachOnly.length / 1024) + ' KB, about ' + Math.round(coachOnly.length / 4 / 1000) + 'k tokens');
 copy('adapters/Project-Instructions.txt', path.join(OUT, '1-AI-Setup/Project-Instructions.txt'));
 
 const skillRefs = {

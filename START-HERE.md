@@ -7,7 +7,7 @@ JobShft is a free toolkit that helps you:
 - practice talking out loud about your work, so you can speak about it naturally
 - prepare for interviews, and decide which jobs are right for you
 
-You use it with your own AI assistant: ChatGPT (recommended) or Claude. JobShft itself has no account, no fees and no tracking.
+You use it with your own AI assistant: ChatGPT (recommended), Claude, or Google Antigravity. JobShft itself has no account, no fees and no tracking.
 
 This guide takes you from download to your first useful result. You do not need any technical experience.
 

@@ -6,7 +6,7 @@ Plan details change often. The information below was checked on November 26, 202
 
 ## The short answer
 
-- **Use the assistant you already have.** JobShft works with Claude, ChatGPT and most other chat assistants.
+- **Use the assistant you already have.** JobShft works with ChatGPT, Claude, Google Antigravity, and most other AI assistants.
 - **If you have none, use ChatGPT (recommended).** Start with the free plan. If you reach its limits often, a paid plan removes most of them. Claude also works well.
 - **You do not need a paid plan** for the basic method: career discovery, tailored applications, the Resume Workbench, spoken practice and offline guides.
 
@@ -53,6 +53,14 @@ You do not need two assistants. One is simpler, and it is the recommended setup 
 ## Inside Claude only: AI buttons in the Workbench
 
 The Workbench has buttons that ask an AI about one line of your resume (the Discuss tab). They send the request directly only when the Workbench runs as a Claude artifact. When you open the Workbench file in your browser (the normal way), those buttons give you the request as text to copy into your assistant. Everything else in the Workbench works the same either way.
+
+## Using Google Antigravity
+
+Google Antigravity (App, VS Code extension, or `agy` CLI) works well with JobShft because all JobShft files are plain Markdown and JSON:
+
+- Open your JobShft folder directly as a workspace so Antigravity can read and update your career files (`career-profile.md`, `job-library.md`, `practice-journal.md`) and application JSON on disk without copy-pasting.
+- Load either `1-AI-Setup/JobShft-AI-Instructions.md`, one of the smaller modular bundles (`JobShft-Resume-Builder-Instructions.md` / `JobShft-Conversation-Coach-Instructions.md`), or the individual `skills/*/SKILL.md` files on demand to save tokens.
+- Antigravity can also run the built-in validation and privacy-scan scripts locally before you open the browser tools.
 
 ## Other assistants
 
