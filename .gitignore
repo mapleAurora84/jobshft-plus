@@ -33,4 +33,19 @@ private/
 Thumbs.db
 desktop.ini
 node_modules/
+
+# Additional personal document safeguards (jobshft-plus)
+personal/
+*resume*.pdf
+*cover-letter*.pdf
+*recommendation*.pdf
+*application*.json
+*workbench*.json
+*.docx
+*.doc
+*.rtf
+.gemini/
+.cursor/
+
+# Keep fictional examples tracked
 !examples/**/*.json

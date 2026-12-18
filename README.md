@@ -1,8 +1,20 @@
-# JobShft
+# JobShft Plus
+
+> **Customized fork of [JobShft](https://github.com/ericakfranz/jobshft) by [Erica Franz](https://github.com/ericakfranz).**  
+> This repository (`jobshft-plus`) is an independent personal fork built on the original MIT-licensed JobShft toolkit. Customizations live on the `custom` branch so `main` stays aligned with upstream. For the official release or issues with the original project, please visit [ericakfranz/jobshft](https://github.com/ericakfranz/jobshft).
+
+## Customizations in this fork
+
+- Hardened `.gitignore` with additional safeguards against accidentally committing personal resumes, cover letters, recommendation letters, or Word documents.
+- *(Add your own customizations and improvements here as you build them.)*
+
+---
+
+## About JobShft (Original Project)
 
 A free, open-source toolkit for career development. It helps you make truthful, tailored resumes, practice talking about your work out loud, and prepare for interviews, using your own AI assistant.
 
-**[Download the latest version](../../releases/latest)** · **[START HERE](START-HERE.md)**
+**[Original Releases (upstream)](https://github.com/ericakfranz/jobshft/releases/latest)** · **[START HERE](START-HERE.md)**
 
 ---
 
