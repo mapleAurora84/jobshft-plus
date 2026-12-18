@@ -91,7 +91,18 @@ const S = {
   tJobs: read('templates/job-library.md'),
   tJournal: read('templates/practice-journal.md')
 };
-const demote = s => s.replace(/^(#{1,5}) /gm, '#$1 ');
+const demote = s => {
+  let inFence = false, fenceChar = '', fenceLen = 0;
+  return s.split('\n').map(line => {
+    const m = line.match(/^(`{3,}|~{3,})/);
+    if (m) {
+      if (!inFence) { inFence = true; fenceChar = m[1][0]; fenceLen = m[1].length; }
+      else if (m[1][0] === fenceChar && m[1].length >= fenceLen && line.trim() === m[1]) { inFence = false; }
+      return line;
+    }
+    return inFence ? line : line.replace(/^(#{1,5}) /, '#$1 ');
+  }).join('\n');
+};
 const fence = s => '````markdown\n' + s.trim() + '\n````';
 const combined = [
   `# JobShft AI Instructions\n\nVersion ${VERSION}. Built ${today}. Free and open source under the MIT License.\n\nThese are the complete instructions for an AI assistant using JobShft. They are generated from the JobShft skill files, so they say the same thing as the Claude skills. If you are an AI assistant reading this: follow these instructions for the whole conversation. Start with "JobShft onboarding and routing" when the user is new or unsure what to do.\n\n## Contents\n\n1. JobShft core rules\n2. JobShft onboarding and routing\n3. JobShft Career Discovery\n4. JobShft Resume Builder\n5. Resume Workbench JSON specification\n6. JobShft Conversation Coach\n7. Practice sessions\n8. Interview preparation, employer questions and reflection\n9. Offline practice guides\n10. Career file templates`,
@@ -166,7 +177,10 @@ const startMd = read('START-HERE.md');
 const startLink = h => { const m = h.match(/^docs\/user\/([A-Za-z0-9-]+)\.md(#.*)?$/); return m ? 'Help/' + m[1] + '.html' + (m[2] || '') : h; };
 const startHtml = page('START HERE - JobShft', startMd.replace(/\]\(docs\/images\//g, '](Help/images/'), startLink);
 write(path.join(OUT, 'START-HERE.html'), startHtml);
-copy('START-HERE.md', path.join(OUT, 'START-HERE.md'));
+const releaseStartMd = startMd
+  .replace(/\]\(docs\/images\//g, '](Help/images/')
+  .replace(/\]\(docs\/user\/([A-Za-z0-9-]+)\.md(#[^)]*)?\)/g, '](Help/$1.html$2)');
+write(path.join(OUT, 'START-HERE.md'), releaseStartMd);
 if (!NO_PDF) {
   if (!fs.existsSync(CHROME)) throw new Error('Google Chrome not found. Set CHROME_PATH, or run with --no-pdf.');
   // Chrome turns relative links into absolute file:// paths, which would expose the build machine's folders

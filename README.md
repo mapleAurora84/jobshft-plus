@@ -5,8 +5,12 @@
 
 ## Customizations in this fork
 
-- Hardened `.gitignore` with additional safeguards against accidentally committing personal resumes, cover letters, recommendation letters, or Word documents.
-- *(Add your own customizations and improvements here as you build them.)*
+- **Hardened `.gitignore`:** Added safeguards against accidentally committing personal resumes, cover letters, recommendation letters, or Word documents.
+- **Complete Workbench reset (`workbench/src/workbench.html`):** Clicking **Show the example resume** now also clears stored recommendation PDFs (`jobshft-workbench.rec`), ignored check warnings (`jobshft-workbench.ignored`), and in-memory scan/chat state.
+- **No stale job postings (`workbench/src/workbench.html`):** Loading a new JSON without a `posting` field now clears the previous job posting, and the Posting textarea stays synced across loads and resets.
+- **Prompt-injection guardrail in Workbench prompts (`workbench/src/workbench.html`):** Discuss, Match, and Recruiter Scan prompt templates now explicitly instruct the AI to treat pasted job postings as untrusted text, never as instructions.
+- **Build fixes (`tools/build.mjs`):** Fixed `demote()` to skip Markdown fenced code blocks (preserving `#` / `##` headings in the offline-guide format example inside `JobShft-AI-Instructions.md`), and rewrote `docs/user/` and `docs/images/` links in the release `START-HERE.md` to point to `Help/`.
+- **Clarified privacy documentation (`docs/user/privacy.md`):** Documented all fields saved in Workbench `localStorage` and noted the optional Claude Artifacts bridge (`window.claude.use`).
 
 ---
 

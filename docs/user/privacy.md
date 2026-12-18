@@ -13,11 +13,11 @@
 |---|---|---|
 | Career files (`career-profile.md`, `job-library.md`, `practice-journal.md`) | Your device, and wherever you put copies (backups, your AI project) | You, and your AI provider if you upload them |
 | What you type into an AI chat | The AI provider's systems | The AI provider, under their policy |
-| The Resume Workbench's current resume | Your browser's local storage, on this device only | Anyone who uses this browser profile on this device |
+| The Resume Workbench's current session (resume, cover letter, pasted job posting, target company/role, and ignored check warnings) | Your browser's local storage, on this device only | Anyone who uses this browser profile on this device |
 | Letter of recommendation added in the Workbench | Your browser's local storage, on this device only | Same as above |
 | Downloaded PDFs, JSON files and guides | Your Downloads folder, or wherever you save them | You |
 
-The JobShft tools (the Workbench and the Practice Guide Builder) run entirely in your browser. They load nothing from the internet and send nothing to the internet. Each tool includes a security rule (a Content Security Policy) that blocks network connections. Offline practice guides contain no code at all.
+The JobShft tools (the Workbench and the Practice Guide Builder) run entirely in your browser. When opened locally as files on your device, they load nothing from the internet and send nothing to the internet. Each tool includes a security rule (a Content Security Policy) that blocks network connections. (If you open the Resume Workbench inside Claude Artifacts, Claude provides an optional in-page bridge that lets the Discuss, Recruiter Scan, and Match buttons send your resume and posting excerpt directly to Claude; see [Choosing an AI assistant](choosing-an-ai-assistant.md#inside-claude-only-ai-buttons-in-the-workbench).) Offline practice guides contain no code at all.
 
 ## What to share with an AI assistant
 

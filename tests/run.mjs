@@ -236,6 +236,12 @@ if (fs.existsSync(dist)) {
     const c = fs.readFileSync(path.join(dist, '1-AI-Setup/JobShft-AI-Instructions.md'), 'utf8');
     ['JobShft core rules', 'JobShft onboarding and routing', 'JobShft Career Discovery', 'JobShft Resume Builder', 'Resume Workbench JSON specification', 'JobShft Conversation Coach', 'Practice sessions', 'Interview preparation', 'Offline practice guides', 'Template: career-profile.md'].forEach(t => assert(c.includes(t), 'missing ' + t));
     assert(!/combined instructions\)|^name: jobshft/m.test(c), 'unresolved reference or frontmatter');
+    assert(c.includes('# Day 1: Get yourself talking') && c.includes('## A smaller heading inside the day'), 'offline guide example headings inside code fence were shifted');
+  });
+  test('release START-HERE.md rewrites docs/ links to Help/', () => {
+    const sm = fs.readFileSync(path.join(dist, 'START-HERE.md'), 'utf8');
+    assert(!/\]\(docs\/(?:user|images)\//.test(sm), 'release START-HERE.md still has source-repo docs/ links');
+    assert(sm.includes('](Help/privacy.html)') && sm.includes('](Help/images/workbench.png)'), 'missing rewritten Help/ links');
   });
   test('each Claude skill ZIP has one folder with SKILL.md and the core rules', () => {
     for (const z of fs.readdirSync(path.join(dist, '1-AI-Setup/Claude-Skills')).filter(f => f.endsWith('.zip'))) {
